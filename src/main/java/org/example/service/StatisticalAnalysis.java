@@ -7,7 +7,7 @@ import java.util.*;
 
 public class StatisticalAnalysis {
 
-    public Map<Integer,Integer> matchesPlayed(Map<Integer, Match> matches) {
+    public void matchesPlayed(Map<Integer, Match> matches) {
         Map<Integer, Integer> result = new HashMap<>();
 
         for (Match match : matches.values()) {
@@ -20,11 +20,10 @@ public class StatisticalAnalysis {
             System.out.println(result.get(match)+" games were played in the year, "+match);
 
         }
-        return result;
 
     }
 
-    public Map<String,Integer> matchesWonByTeams(Map<Integer, Match> matches) {
+    public void matchesWonByTeams(Map<Integer, Match> matches) {
 
         Map<String, Integer> result = new HashMap<>();
 
@@ -46,11 +45,10 @@ public class StatisticalAnalysis {
         for(String key: result.keySet()){
             System.out.println(key+" has won "+result.get(key)+" matches");
         }
-        return result;
 
     }
 
-    public  Map<String,Integer> runsConceded(Map<Integer, Match> matches, List<Delivery> deliveries) {
+    public  void runsConceded(Map<Integer, Match> matches, List<Delivery> deliveries) {
 
         Set<Integer> match_id = new HashSet<>();
 
@@ -74,11 +72,10 @@ public class StatisticalAnalysis {
         for(String key : result.keySet()){
             System.out.println(key+" has conceded "+result.get(key)+" runs");
         }
-        return result;
 
     }
 
-    public Map<String, Double> getTopEconomicalBowlers(
+    public void getTopEconomicalBowlers(
             Map<Integer, Match> matches,
             List<Delivery> deliveries) {
 
@@ -134,7 +131,6 @@ public class StatisticalAnalysis {
             int balls = legalBalls.getOrDefault(bowler, 0);
 
             if (balls > 11) {
-                System.out.println(runsConceded.get(bowler)+" "+balls+" "+bowler);
                 double economy =
                         (runsConceded.get(bowler) * 6.0) / balls;
                 economy = Math.round(economy * 100) / 100.0;
@@ -173,14 +169,16 @@ public class StatisticalAnalysis {
             );
         }
 
-        System.out.println("Bowlers according to their economy in the year, 2015");
+        int count=0;
+        System.out.println("Top 10 Bowlers according to their economy in the year, 2015");
         for(String key:sortedResult.keySet()){
+            count+=1;
             System.out.println(key+" had an economy of "+sortedResult.get(key));
+            if(count>=10) break;
         }
-        return sortedResult;
     }
 
-    public Map<String, Integer> tossWinsByTeams(Map<Integer, Match> matches) {
+    public void tossWinsByTeams(Map<Integer, Match> matches) {
         HashMap<String, Integer> result = new HashMap<>();
 
         for (Match match : matches.values()) {
@@ -202,7 +200,7 @@ public class StatisticalAnalysis {
         for(String key:result.keySet()){
             System.out.println(key+" has won "+result.get(key)+" tosses");
         }
-        return result;
+
     }
 //    public void topBatsman(Map<Integer,Match>matches,List<Delivery>deliveries){
 //
